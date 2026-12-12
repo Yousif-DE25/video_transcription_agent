@@ -11,11 +11,11 @@ client = OpenAI(
 )
 
 def split_text(text, size=1500, overlap=200):
-    """Split text into overlapping chunks."""
+    """Dela upp texten i överlappande chunks."""
     return [text[i:i + size] for i in range(0, len(text), size - overlap)]
 
 def embed(texts, input_type):
-    """input_type is 'passage' for documents and 'query' for questions."""
+    """input_type är 'passage' för dokument och 'query' för frågor."""
     response = client.embeddings.create(
         model="nvidia/nemotron-3.5-embed-1b",
         input=texts,
@@ -30,7 +30,7 @@ def ingest():
         for chunk in split_text(file.read_text(encoding="utf-8")):
             rows.append({"video": file.stem, "text": chunk})
 
-    # skickar 50 "chunks" till embed funktionen
+    # skickar 50 "chunks" till embed funktionen(per anrop)
     for i in range(0, len(rows), 50):
         batch = rows[i:i + 50]
         vectors = embed([row["text"] for row in batch], "passage")
