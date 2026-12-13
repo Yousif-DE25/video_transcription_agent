@@ -8,6 +8,7 @@ dependencies = [
     "openai>=3.68.0",
     "pydantic-ai>=2.81.0",
     "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
     "streamlit>=1.68.0",
     "uvicorn>=0.56.0",
 ]

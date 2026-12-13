@@ -4,7 +4,7 @@ from pydantic_ai import Agent
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 
-from ingest import embed  # laddar .env
+from ingest import embed  # Laddar .env
 
 # Chattmodellen hos NVIDIA
 model = OpenAIChatModel(
@@ -28,12 +28,13 @@ agent = Agent(
 
 # Verktyget som agenten använder för att söka
 @agent.tool_plain
+
 # LLM-generated code
 def search_transcripts(query: str) -> list[dict]:
     """Sök i video-transkripten efter relevanta passager."""
     table = lancedb.connect("lancedb").open_table("transcripts")
-    vector = embed([query], "query")[0]  # gör frågan till en vektor
-    hits = table.search(vector).limit(5).to_list()  # de 5 närmaste bitarna
+    vector = embed([query], "query")[0]
+    hits = table.search(vector).limit(5).to_list()
     return [{"video": hit["video"], "text": hit["text"]} for hit in hits]
 
 # Verktyg som listar alla videor i databasen
@@ -44,7 +45,7 @@ def list_videos() -> list[str]:
     videos = table.to_arrow()["video"].to_pylist()
     return sorted(set(videos)) 
 
-# Egen agent utan verktyg, skriver YouTube-texter
+# Egen agent utan verktyg, skriver YouTube "texter"
 writer = Agent(model, instructions="You write YouTube " \
     "metadata based only on the transcript.")
 
@@ -69,6 +70,7 @@ def make_tags(video: str) -> str:
     )
     tags = writer.run_sync(prompt).output.split(",")
     result = ""
+
 # Lägger till en tagg i taget, under 400 tecken
     for tag in tags:
         new_result = f"{result}, {tag.strip()}" if result else tag.strip()
