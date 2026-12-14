@@ -1,0 +1,18 @@
+name: CI
+
+# Körs vid pull requests till main och när något mergas dit
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# LLM-generated code
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Hämtar koden
+      - uses: actions/checkout@v5
+      # Kontrollera att "imagen" går att bygga
+      - run: docker build -t transkriberingsassistenten .
