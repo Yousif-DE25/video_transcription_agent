@@ -24,11 +24,10 @@ chat_tab, metadata_tab = st.tabs(["Chatt", "Beskrivning och taggar"])
 with chat_tab: 
     with st.form("chat"):
         question = st.text_input("Fråga om videosen")
-        ask = st.form_submit_button("Fråga")
 
 # LLM-generated code
-    if ask and question:
-        with st.spinner("Söker bland transkripten."):
+    if question:
+        with st.spinner("Söker transkriptioner..."):
             response = requests.post(
                 f"{API_URL}/chat", json={"question": question}, timeout=300
             )
@@ -41,7 +40,7 @@ with metadata_tab:
 
 # LLM-generated code
     if st.button("Skapa"): 
-        with st.spinner("Skriver"):
+        with st.spinner("Skapar..."):
             response = requests.post(
                 f"{API_URL}/metadata", json={"video": video}, timeout=300
             )
