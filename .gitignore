@@ -224,6 +224,4 @@ __marimo__/
 
 .env
 .venv/
-data/
-lancedb/
 __pycache__/
