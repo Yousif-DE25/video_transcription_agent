@@ -13,11 +13,9 @@ st.write(
     "Svaren hämtas från utbildningsvideor."
 )
 
-videos = requests.get(f"{API_URL}/videos", timeout=30).json()
-
 chat_tab, metadata_tab = st.tabs(["Chatt", "Beskrivning och taggar"])
 
-# Första sidan: ställa frågor om data engineering, med svar från videorna
+# Första sidan: Ställa frågor om data engineering, med svar från videorna
 with chat_tab:
     # Spara konversationen för att de inte ska försvinna
     if "messages" not in st.session_state:
@@ -62,9 +60,11 @@ with chat_tab:
         st.session_state.messages.append({"role": "assistant", "content": answer})
 
 
-# Andra sidan: skapa YouTube "texter" för videon
+# Andra sidan: Skapa "texter" för videon
 with metadata_tab:
     videos = requests.get(f"{API_URL}/videos", timeout=30).json()
+    response.raise_for_status()  # Tydligt fel om backend inte är redo
+    videos = response.json()
     video = st.selectbox("Välj video ↓", videos)
 # LLM-generated code
     if st.button("Skapa"):
