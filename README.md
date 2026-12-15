@@ -1,9 +1,6 @@
-# video_transcription_agent
-Kunna ställa frågor om videorna utan att titta igenom de
-
 # Transkriberingsassistenten
 
-En RAG-app som låter tittare ställa frågor om videor från en data ingenjör, som hjälper data ingenjören att skapa beskrivning och taggar till sina videor.
+En RAG-app som låter tittare ställa frågor om videor från en data ingenjör, som också hjälper data ingenjören att skapa beskrivning och taggar till sina videor.
 
 **Live-version:** <t-s-a-f-chengxeceed7bmhp.swedencentral-01.azurewebsites.net>
 

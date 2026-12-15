@@ -22,7 +22,7 @@ with chat_tab:
         st.session_state.messages = []
 
 # LLM-generated code
-        # Knapp som rensar chatten
+    # Knapp som rensar chatten
     if st.button("🗑️ Rensa chatt"):
         st.session_state.messages = []
 
@@ -62,11 +62,11 @@ with chat_tab:
 
 # Andra sidan: Skapa "texter" för videon
 with metadata_tab:
-    videos = requests.get(f"{API_URL}/videos", timeout=30).json()
+    response = requests.get(f"{API_URL}/videos", timeout=30)
     response.raise_for_status()  # Tydligt fel om backend inte är redo
     videos = response.json()
     video = st.selectbox("Välj video ↓", videos)
-# LLM-generated code
+    # LLM-generated code
     if st.button("Skapa"):
         with st.spinner("Skriver..."):
             response = requests.post(
